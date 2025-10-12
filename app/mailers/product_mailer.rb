@@ -5,8 +5,9 @@ class ProductMailer < ApplicationMailer
   #   en.product_mailer.in_stock.subject
   #
   def in_stock
-    @greeting = "Hi"
+    @product = params[:product]
+    @subscriber = params[:subscriber]
 
-    mail to: "to@example.org"
+    mail to: @subscriber.email
   end
 end
