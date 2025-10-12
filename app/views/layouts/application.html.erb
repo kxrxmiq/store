@@ -20,11 +20,24 @@
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
-    <%= link_to "Home", root_path %>
-    <%= button_to "Log out", session_path, method: :delete if authenticated? %>
 
   <body>
-    <%= yield %>
     <div class="notice"><%= notice %></div>
+    <div class="alert"><%= alert %></div>
+
+    <nav class="navbar">
+      <%= link_to "Home", root_path %>
+      <% if authenticated? %>
+        <%= link_to "Settings", settings_root_path %>
+        <%= button_to "Log out", session_path, method: :delete %>
+      <% else %>
+        <%= link_to "Sign Up", sign_up_path %>
+        <%= link_to "Login", new_session_path %>
+      <% end %>
+    </nav>
+
+    <main>
+      <%= content_for?(:content) ? yield(:content) : yield %>
+    </main>
   </body>
 </html>

@@ -3,7 +3,7 @@ body {
   padding: 1rem;
 }
 
-nav {
+nav.navbar {
   justify-content: flex-end;
   display: flex;
   font-size: 0.875em;
@@ -13,7 +13,7 @@ nav {
   padding: 1rem;
 }
 
-nav a {
+nav.navbar a {
   display: inline-block;
 }
 
@@ -30,6 +30,19 @@ section.product {
   display: flex;
   gap: 1rem;
   flex-direction: row;
+}
+
+section.settings {
+  display: flex;
+  gap: 1rem;
+}
+
+section.settings nav {
+  width: 200px;
+}
+
+section.settings nav a {
+  display: block;
 }
 
 section.product img {
