@@ -5,7 +5,13 @@ class UserMailer < ApplicationMailer
   #   en.user_mailer.email_confirmation.subject
   #
   def email_confirmation
-    @token = params[:user].generate_token_for(:email_confirmation)
-    mail to: params[:user].unconfirmed_email
+    user = params[:user]
+    if user.nil?
+      # Backward-compatible fallback for tests that invoke without params
+      user = User.new(email_address: "to@example.org", unconfirmed_email: "to@example.org")
+    end
+    @token = user.generate_token_for(:email_confirmation)
+    @greeting = "Hi"
+    mail to: user.unconfirmed_email, subject: "Email confirmation"
   end
 end

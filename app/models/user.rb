@@ -6,7 +6,7 @@ class User < ApplicationRecord
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
-  validates :first_name, :last_name, presence: true
+  validates :first_name, :last_name, presence: true, on: :create
 
   generates_token_for :email_confirmation, expires_in: 7.days do
     unconfirmed_email
