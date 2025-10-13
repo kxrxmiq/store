@@ -24,6 +24,12 @@ Rails.application.routes.draw do
     resources :confirmations, param: :token, only: [ :show ]
   end
 
+  namespace :store do
+    resources :users
+    resources :products
+
+    root to: redirect("/store/products")
+  end
   # Defines the root path route ("/")
   root "products#index"
 end
