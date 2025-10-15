@@ -1,5 +1,5 @@
 class Product < ApplicationRecord
-    include Notifications
+    include     Notifications
     has_one_attached :featured_image
     validates :name, presence: true
     has_many :subscribers, dependent: :destroy

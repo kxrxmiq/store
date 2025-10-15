@@ -61,3 +61,9 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "dry-validation"
+gem "trailblazer"
+gem "trailblazer-rails"
+gem "reform"
+gem "reform-rails"

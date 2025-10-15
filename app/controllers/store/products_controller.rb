@@ -9,28 +9,42 @@ class Store::ProductsController < Store::BaseController
   end
 
   def new
-    @product = Product.new
+    result = Operations::Product::Create.call
+    @form = result["contract.default"]
+    @product = result[:model]
   end
 
   def create
-    @product = Product.new(product_params)
-    if @product.save
-      redirect_to store_product_path(@product)
+    result = Operations::Product::Create.call(params: product_params)
+
+    if result.success?
+      redirect_to store_product_path(result[:model]), notice: "Product created successfully!"
     else
+      @form = result["contract.default"]
+      @product = result[:model]
       render :new, status: :unprocessable_entity
     end
   end
 
   def edit
+    result = Operations::Product::Update.call(params: { id: @product.id })
+    @form = result["contract.default"]
   end
 
   def update
-    if @product.update(product_params)
-      redirect_to store_product_path(@product)
+    result = Operations::Product::Update.(
+      id: @product.id,
+      params: product_params
+    )
+
+    if result.success?
+      redirect_to store_product_path(result[:model]), notice: "Product updated successfully!"
     else
+      @form = result["contract.default"]
       render :edit, status: :unprocessable_entity
     end
   end
+
 
   def destroy
     @product.destroy
